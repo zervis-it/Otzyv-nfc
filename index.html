@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a1220">
+<title>Отзыв в касание — NFC-карты для отзывов в Ставрополе</title>
+<meta name="description" content="NFC-карты и наклейки 9,5×9,5 см для сбора отзывов в 2ГИС, Яндекс Картах и Google. Клиент прикладывает телефон — и оставляет отзыв. Доставка и настройка по Ставрополю. Первая карта — на тест.">
+<meta property="og:title" content="Отзыв в касание — NFC-карты для бизнеса · Ставрополь">
+<meta property="og:description" content="Клиент прикладывает телефон — и сразу оставляет отзыв. NFC-карты под вашу площадку: 2ГИС, Яндекс, Google. Привезу и настрою лично.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="card-front.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1220; --ink2:#0d1a2e; --panel:#101f36; --panel2:#132743;
+  --line:rgba(140,180,255,.16); --line2:rgba(140,180,255,.28);
+  --blue:#2e7cff; --blue2:#7db4ff; --gold:#ffc24b;
+  --green:#39c07a; --red:#ff5d5d;
+  --txt:#eef4ff; --mut:#9db1cf; --mut2:#6d82a3;
+  --disp:'Unbounded',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
+  --r:18px; --r-sm:14px; --r-xs:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overscroll-behavior-y:none;scrollbar-color:var(--blue) var(--ink2);scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--ink2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--blue2),var(--blue));border-radius:999px;border:2px solid var(--ink2)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue2)}
+body{
+  font-family:var(--body); color:var(--txt); background:var(--ink);
+  background-image:
+    radial-gradient(900px 520px at 85% -60px, rgba(46,124,255,.16), transparent 60%),
+    radial-gradient(700px 420px at -10% 30%, rgba(255,194,75,.07), transparent 60%);
+  overflow-x:hidden; overscroll-behavior-y:none; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:radial-gradient(rgba(160,190,255,.06) 1px, transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(80% 70% at 50% 20%, #000 30%, transparent 100%);
+  mask-image:radial-gradient(80% 70% at 50% 20%, #000 30%, transparent 100%);
+}
+::selection{background:var(--gold); color:#1a1200}
+img,svg,video{display:block;max-width:100%}
+a{color:inherit; text-decoration:none}
+button{font-family:inherit; cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:6px}
+.wrap{width:min(1120px,92%); margin:0 auto; position:relative; z-index:1}
+section{padding:84px 0; position:relative; scroll-margin-top:84px}
+.kicker{display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--blue2)}
+.kicker::before{content:""; width:22px; height:2px; background:var(--gold); border-radius:2px}
+h2{font-family:var(--disp); font-weight:700; font-size:clamp(24px,3.6vw,38px); line-height:1.18; margin:14px 0 12px; letter-spacing:-.01em}
+.lead{color:var(--mut); font-size:16px; max-width:640px}
+.gold{color:var(--gold)} .blu{color:var(--blue2)}
+.rv{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s)}
+.rv.in{opacity:1; transform:none}
+/* шапка */
+header{position:sticky; top:0; z-index:50; background:rgba(10,18,32,.9); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid transparent; transition:border-color .3s, box-shadow .3s}
+header.sc{border-color:var(--line); box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.nav{display:flex; align-items:center; gap:14px; padding:14px 0}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--disp); font-weight:700; font-size:15px; min-width:0}
+.brand .mark{position:relative; width:38px; height:38px; border-radius:var(--r-xs); background:linear-gradient(135deg,var(--blue),#1b4fd8); display:grid; place-items:center; box-shadow:0 6px 18px rgba(46,124,255,.35); flex:none; font-family:var(--disp); font-weight:800; font-size:19px; color:#fff}
+.brand .mark::after{content:"✦"; position:absolute; right:-5px; bottom:-5px; width:17px; height:17px; border-radius:6px; background:var(--gold); color:#221500; font-size:9px; display:grid; place-items:center; box-shadow:0 4px 10px rgba(255,194,75,.4)}
+.brand small{display:block; font-family:var(--body); font-weight:600; font-size:10px; color:var(--mut); letter-spacing:.14em; text-transform:uppercase}
+.nav .links{display:flex; gap:4px; margin-left:auto}
+.nav .links a{font-size:13px; font-weight:600; color:var(--mut); padding:8px 12px; border-radius:var(--r-xs); transition:.2s}
+.nav .links a:hover{color:var(--txt); background:rgba(140,180,255,.08)}
+.nav .links a.on{color:var(--txt); background:rgba(46,124,255,.18)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; border:none; border-radius:var(--r-sm); font-weight:800; font-size:14px; padding:13px 22px; transition:transform .15s, box-shadow .2s, filter .2s; white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{flex:none}
+.btn-call{background:linear-gradient(135deg,var(--gold),#f0a92e); color:#221500; box-shadow:0 8px 24px rgba(255,194,75,.28)}
+.btn-call:hover{filter:brightness(1.06); transform:translateY(-2px)}
+.btn-wa{background:linear-gradient(135deg,#2fd06f,#1faf57); color:#04220f; box-shadow:0 8px 24px rgba(47,208,111,.22)}
+.btn-wa:hover{filter:brightness(1.06); transform:translateY(-2px)}
+.btn-tg{background:linear-gradient(135deg,#37a4e8,#2286c9); color:#03202f; box-shadow:0 8px 24px rgba(55,164,232,.22)}
+.btn-tg:hover{filter:brightness(1.06); transform:translateY(-2px)}
+.btn-vk{background:var(--panel2); color:var(--blue2); border:1px solid var(--line2)}
+.btn-vk:hover{background:rgba(140,180,255,.1); transform:translateY(-2px)}
+.btn-ghost{background:transparent; color:var(--txt); border:1px solid var(--line2)}
+.btn-ghost:hover{background:rgba(140,180,255,.08)}
+.btn-sm{padding:10px 16px; font-size:13px; border-radius:var(--r-xs)}
+.burger{display:none; background:none; border:1px solid var(--line2); border-radius:var(--r-xs); width:40px; height:40px; color:var(--txt); font-size:18px; flex:none}
+.mnav{display:none; flex-direction:column; padding:8px 0 16px; gap:2px}
+.mnav a{padding:11px 12px; border-radius:var(--r-xs); font-weight:600; color:var(--mut)}
+.mnav a:hover,.mnav a.on{background:rgba(140,180,255,.08); color:var(--txt)}
+header.open .mnav{display:flex}
+/* герой */
+.hero{padding:64px 0 40px; overflow:hidden}
+.hero .wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center}
+.hlines{font-family:var(--disp); font-weight:800; font-size:clamp(30px,5vw,54px); line-height:1.12; letter-spacing:-.015em; margin:18px 0}
+.hlines .line{display:block; overflow:hidden}
+.hlines .line i{display:block; font-style:normal; transform:translateY(112%); animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:var(--d)}
+@keyframes rise{to{transform:none}}
+.hero .lead{font-size:17px}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin:26px 0 18px}
+.hero-meta{display:flex; flex-wrap:wrap; gap:10px}
+.chip{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--mut); border:1px solid var(--line); border-radius:999px; padding:7px 13px; background:rgba(16,31,54,.6)}
+.chip b{color:var(--gold)}
+.stage{position:relative; min-height:500px; perspective:1100px; display:grid; place-items:center; scroll-margin-top:90px}
+.rings{position:absolute; inset:0; display:grid; place-items:center; pointer-events:none}
+.rings i{position:absolute; width:180px; height:180px; border:1px solid rgba(46,124,255,.4); border-radius:50%; animation:ping 3.2s ease-out infinite; animation-delay:var(--d)}
+@keyframes ping{0%{transform:scale(.5); opacity:.8}100%{transform:scale(2.6); opacity:0}}
+/* КАРТА: квадрат 9,5 × 9,5 см */
+.nfc-card{position:relative; width:min(300px,80%); aspect-ratio:1/1; border-radius:22px; cursor:pointer;
+  background:linear-gradient(160deg,#2e7cff 0%,#1b5ae0 55%,#164bb8 100%);
+  box-shadow:0 30px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.12) inset, 0 0 60px rgba(46,124,255,.25);
+  transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-8deg)) rotateZ(-3deg);
+  transition:transform .25s ease; animation:float 6s ease-in-out infinite; overflow:hidden}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.nfc-card::after{content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.2) 45%,transparent 60%); transform:translateX(-120%); animation:sheen 5s ease-in-out infinite; pointer-events:none}
+@keyframes sheen{0%,60%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+.nc-wave{position:absolute; right:16px; top:34%; width:110px; height:110px; opacity:.16; pointer-events:none}
+.nc-top{position:relative; padding:22px 22px 12px; display:flex; flex-direction:column; gap:7px; z-index:1}
+.nc-stars{display:flex; gap:5px}
+.nc-stars svg{width:22px; height:22px; fill:var(--gold)}
+.nc-top b{font-family:var(--disp); font-size:17px; font-weight:700; color:#fff; line-height:1.25}
+.nc-top span{font-size:11.5px; color:rgba(255,255,255,.78); font-weight:600}
+.nc-bot{position:absolute; left:0; right:0; bottom:0; background:#f4f7fb; color:#12233c; padding:15px 20px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-radius:46% 46% 0 0 / 30px 30px 0 0; z-index:1}
+.nc-bot .t{font-size:12px; font-weight:800; line-height:1.3}
+.nc-bot .t small{display:block; font-weight:600; color:#5a6c85; font-size:10px}
+.nc-ico{width:42px; height:42px; border-radius:var(--r-xs); background:#12233c; display:grid; place-items:center; flex:none}
+.nc-ico svg{width:24px; height:24px; stroke:#fff}
+/* телефон */
+.phone{position:absolute; right:1%; top:5%; width:182px; height:376px; border-radius:28px; background:#0b0f16; border:3px solid #2a3547; box-shadow:0 26px 60px rgba(0,0,0,.55); transform:rotate(6deg); transition:transform .8s cubic-bezier(.3,.8,.3,1), right .8s cubic-bezier(.3,.8,.3,1), top .8s; overflow:hidden; z-index:3}
+.phone::before{content:""; position:absolute; top:8px; left:50%; translate:-50% 0; width:58px; height:13px; background:#0b0f16; border-radius:8px; z-index:5; border:1px solid #223046}
+.screen{position:absolute; inset:6px; border-radius:22px; background:#f2f6fb; color:#17263c; overflow:hidden}
+.scr{position:absolute; inset:0; padding:32px 12px 12px; display:flex; flex-direction:column; gap:8px; transition:opacity .5s, transform .5s; min-height:0}
+.scr-idle{align-items:center; justify-content:center; text-align:center; gap:12px}
+.scr-idle .n{width:52px; height:52px; border-radius:16px; background:#12233c; display:grid; place-items:center}
+.scr-idle .n svg{width:28px; height:28px; stroke:#fff}
+.scr-idle b{font-size:13px}
+.scr-idle span{font-size:10.5px; color:#5a6c85}
+.scr-rev{opacity:0; transform:translateY(14px)}
+.scr-rev .head{display:flex; align-items:center; gap:7px; font-weight:800; font-size:11px; flex:none}
+.scr-rev .head .g{width:21px; height:21px; border-radius:6px; background:#39c07a; color:#fff; display:grid; place-items:center; font-size:8.5px; font-weight:800; flex:none}
+.scr-rev .stars{display:flex; gap:4px; justify-content:center; margin:2px 0; flex:none}
+.scr-rev .stars svg{width:20px; height:20px; fill:#d7dfe9; transform:scale(.7); transition:fill .3s, transform .3s}
+.scr-rev .txt{background:#fff; border:1px solid #e2e9f2; border-radius:10px; padding:8px 9px; font-size:9.5px; line-height:1.4; color:#41546e; flex:1 1 auto; min-height:0; overflow:hidden; display:-webkit-box; -webkit-line-clamp:6; -webkit-box-orient:vertical}
+.scr-rev .send{flex:none; background:#39c07a; color:#fff; text-align:center; font-weight:800; font-size:10.5px; border-radius:10px; padding:9px 6px}
+.stage.tapped .phone{right:33%; top:24%; transform:rotate(-2deg) scale(.96)}
+.stage.tapped .scr-idle{opacity:0}
+.stage.done .scr-rev{opacity:1; transform:none}
+.stage.done .scr-rev .stars svg{fill:var(--gold); transform:scale(1)}
+.stage.done .scr-rev .stars svg:nth-child(1){transition-delay:.1s}
+.stage.done .scr-rev .stars svg:nth-child(2){transition-delay:.25s}
+.stage.done .scr-rev .stars svg:nth-child(3){transition-delay:.4s}
+.stage.done .scr-rev .stars svg:nth-child(4){transition-delay:.55s}
+.stage.done .scr-rev .stars svg:nth-child(5){transition-delay:.7s}
+.plus{position:absolute; left:6%; top:9%; z-index:4; background:var(--gold); color:#221500; font-weight:800; font-size:13px; border-radius:999px; padding:9px 16px; box-shadow:0 12px 30px rgba(255,194,75,.35); opacity:0; transform:translateY(14px) scale(.8); transition:.5s cubic-bezier(.2,.9,.3,1.4)}
+.stage.done .plus{opacity:1; transform:none}
+.stage-hint{position:absolute; bottom:-4px; left:50%; translate:-50% 0; font-size:12px; color:var(--mut2); font-weight:600; display:flex; gap:8px; align-items:center; white-space:nowrap}
+.stage-hint button{background:none; border:none; color:var(--blue2); font-weight:800; font-size:12px; text-decoration:underline; text-underline-offset:3px}
+.marquee{border-block:1px solid var(--line); padding:16px 0; overflow:hidden; background:rgba(13,26,46,.5)}
+.mq-track{display:flex; gap:44px; width:max-content; animation:mq 32s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-track span{display:flex; align-items:center; gap:12px; font-family:var(--disp); font-size:13px; font-weight:500; color:var(--mut); white-space:nowrap}
+.mq-track span::after{content:"✦"; color:var(--gold); font-size:11px}
+/* шаги */
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:44px}
+.step{position:relative; border:1px solid var(--line); border-radius:var(--r); padding:26px 22px 24px; background:linear-gradient(180deg,var(--panel),rgba(16,31,54,.4)); transition:transform .3s, border-color .3s}
+.step:hover{transform:translateY(-6px); border-color:var(--line2)}
+.step:nth-child(2){margin-top:34px}.step:nth-child(3){margin-top:68px}
+.step .num{font-family:var(--disp); font-weight:800; font-size:40px; line-height:1; background:linear-gradient(135deg,var(--blue2),var(--blue)); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent}
+.step .ic{width:46px; height:46px; border-radius:var(--r-xs); display:grid; place-items:center; margin:16px 0 14px; background:rgba(46,124,255,.14); border:1px solid rgba(46,124,255,.3)}
+.step:nth-child(2) .ic{background:rgba(255,194,75,.12); border-color:rgba(255,194,75,.3)}
+.step:nth-child(3) .ic{background:rgba(57,192,122,.12); border-color:rgba(57,192,122,.3)}
+.step .ic svg{width:24px; height:24px}
+.step h3{font-family:var(--disp); font-size:16px; font-weight:700; margin-bottom:8px}
+.step p{font-size:13.5px; color:var(--mut)}
+.step::after{content:""; position:absolute; top:50%; right:-22px; width:22px; border-top:2px dashed var(--line2)}
+.step:last-child::after{display:none}
+/* сравнение */
+.cmp{display:grid; grid-template-columns:1fr 1fr; margin-top:40px; border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+.cmp .col{padding:26px}
+.cmp .col.qr{background:rgba(13,26,46,.5)}
+.cmp .col.nfc{background:linear-gradient(180deg,rgba(46,124,255,.14),rgba(46,124,255,.05)); border-left:1px solid var(--line); position:relative}
+.cmp .col.nfc::before{content:"РЕКОМЕНДУЮ"; position:absolute; top:14px; right:14px; font-size:9px; font-weight:800; letter-spacing:.18em; color:#221500; background:var(--gold); border-radius:999px; padding:4px 10px}
+.cmp h3{font-family:var(--disp); font-size:18px; margin-bottom:18px; display:flex; align-items:center; gap:10px}
+.cmp h3 .tag{font-family:var(--body); font-size:10px; font-weight:800; letter-spacing:.14em; color:var(--mut2); border:1px solid var(--line); padding:4px 8px; border-radius:6px}
+.cmp ul{list-style:none; display:flex; flex-direction:column; gap:13px}
+.cmp li{display:flex; gap:11px; font-size:13.5px; color:var(--mut); align-items:flex-start}
+.cmp li svg{width:17px; height:17px; flex:none; margin-top:2px}
+.cmp .qr li svg{stroke:var(--red)}
+.cmp .nfc li{color:var(--txt)}
+.cmp .nfc li svg{stroke:var(--green)}
+/* ссылки: ровная симметричная сетка */
+.tags{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:36px}
+.tag-card{border:1px solid var(--line); background:var(--panel); border-radius:var(--r-sm); padding:16px 18px; display:flex; align-items:center; gap:12px; font-weight:700; font-size:14px; height:100%; min-width:0; transition:transform .25s, border-color .25s, box-shadow .25s}
+.tag-card:hover{transform:translateY(-4px); border-color:var(--line2); box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.tag-card .e{width:38px; height:38px; border-radius:var(--r-xs); display:grid; place-items:center; font-size:18px; background:rgba(140,180,255,.1); flex:none}
+.tag-card>span:last-child{min-width:0}
+.tag-card small{display:block; font-weight:600; font-size:11px; color:var(--mut2)}
+.plats{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px}
+.plat{border-radius:var(--r-sm); padding:20px; aspect-ratio:1/1; display:flex; flex-direction:column; justify-content:space-between; color:#fff; box-shadow:0 18px 40px rgba(0,0,0,.4); transition:transform .3s; overflow:hidden}
+.plat:hover{transform:translateY(-6px)}
+.plat b{font-family:var(--disp); font-size:16px}
+.plat span{font-size:11.5px; opacity:.85; font-weight:600}
+.plat .st{display:flex; gap:4px}
+.plat .st svg{width:17px; height:17px; fill:#ffd75e}
+.plat.g{background:linear-gradient(150deg,#2e7cff,#1a4fc0)}
+.plat.tw{background:linear-gradient(150deg,#2fbf71,#1a9a55)}
+.plat.ya{background:linear-gradient(150deg,#ffcc00,#f5a800); color:#241a00}
+.plat.ya .st svg{fill:#241a00}
+/* карта */
+.spec{display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:center; margin-top:20px}
+.spec-card{display:grid; place-items:center; padding:20px 0}
+.spec-card .nfc-card{animation:none; transform:rotate(-3deg); width:min(340px,92%); cursor:default}
+.badges{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:22px}
+.badge{font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--blue2); border:1px solid var(--line); background:rgba(16,31,54,.6); border-radius:999px; padding:6px 12px}
+.spec-list{display:flex; flex-direction:column}
+.spec-item{display:flex; gap:16px; padding:18px 6px; border-bottom:1px dashed var(--line); align-items:flex-start; transition:background .2s, padding-left .2s}
+.spec-item:hover{background:rgba(140,180,255,.05); padding-left:12px}
+.spec-item:first-child{border-top:1px dashed var(--line)}
+.spec-item .ic{width:42px; height:42px; flex:none; border-radius:var(--r-xs); display:grid; place-items:center; background:rgba(255,194,75,.12); border:1px solid rgba(255,194,75,.28)}
+.spec-item .ic svg{width:21px; height:21px; stroke:var(--gold)}
+.spec-item b{font-size:15px; display:block}
+.spec-item p{font-size:13px; color:var(--mut)}
+/* цены */
+.prices{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:44px; align-items:stretch}
+.price{border:1px solid var(--line); border-radius:var(--r); background:var(--panel); padding:24px 20px; display:flex; flex-direction:column; gap:6px; position:relative; transition:transform .3s, border-color .3s}
+.price:hover{transform:translateY(-6px)}
+.price .q{font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--mut2)}
+.price .sum{font-family:var(--disp); font-weight:800; font-size:30px}
+.price .sum small{font-size:13px; font-weight:600; color:var(--mut); font-family:var(--body)}
+.price .per{font-size:12px; color:var(--mut)}
+.price .save{margin-top:8px; font-size:11.5px; font-weight:800; color:var(--green); background:rgba(57,192,122,.1); border:1px solid rgba(57,192,122,.3); border-radius:8px; padding:5px 9px; align-self:flex-start}
+.price .btn{margin-top:auto; width:100%}
+.price.hot{border-color:var(--gold); background:linear-gradient(180deg,rgba(255,194,75,.1),var(--panel)); box-shadow:0 20px 50px rgba(255,194,75,.12)}
+.price.hot::before{content:"ВЫГОДНО ДЛЯ КОМАНДЫ"; position:absolute; top:-11px; left:50%; translate:-50% 0; background:var(--gold); color:#221500; font-size:9px; font-weight:800; letter-spacing:.14em; padding:4px 12px; border-radius:999px; white-space:nowrap}
+.price-note{margin-top:20px; font-size:13px; color:var(--mut); display:flex; gap:10px; align-items:flex-start}
+.price-note svg{width:18px; height:18px; stroke:var(--gold); flex:none; margin-top:2px}
+.demo-offer{margin-top:44px; border:1px solid rgba(255,194,75,.4); border-radius:var(--r); padding:34px; background:radial-gradient(500px 200px at 90% -40%, rgba(255,194,75,.16), transparent 60%), var(--panel); display:grid; grid-template-columns:1.2fr .8fr; gap:30px; align-items:center; overflow:hidden}
+.demo-offer h3{font-family:var(--disp); font-size:clamp(19px,2.6vw,26px); font-weight:700; margin-bottom:10px}
+.demo-offer p{color:var(--mut); font-size:14.5px}
+.demo-offer .zero{font-family:var(--disp); font-weight:800; font-size:clamp(40px,6vw,64px); color:var(--gold); line-height:1; text-align:right}
+.demo-offer .zero small{display:block; font-family:var(--body); font-size:12px; font-weight:700; color:var(--mut); letter-spacing:.1em; text-transform:uppercase; margin-top:8px}
+/* сервис */
+.svc{display:grid; grid-template-columns:repeat(2,1fr); gap:16px 26px; margin-top:40px}
+.svc-item{display:flex; gap:16px; align-items:flex-start; border:1px solid var(--line); border-radius:var(--r-sm); padding:20px; background:rgba(16,31,54,.5); transition:border-color .25s, transform .25s}
+.svc-item:hover{border-color:var(--line2); transform:translateY(-4px)}
+.svc-item .n{font-family:var(--disp); font-weight:800; font-size:22px; color:var(--gold); line-height:1.2}
+.svc-item b{display:block; font-size:15px; margin-bottom:4px}
+.svc-item p{font-size:13px; color:var(--mut)}
+/* обо мне */
+.about{border:1px solid var(--line); border-radius:var(--r); background:linear-gradient(120deg,var(--panel),rgba(16,31,54,.4)); padding:38px; display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:center}
+.ava{position:relative; width:84px; height:84px; border-radius:var(--r); background:linear-gradient(135deg,var(--blue),#1b4fd8); display:grid; place-items:center; font-family:var(--disp); font-weight:800; font-size:34px; color:#fff; box-shadow:0 14px 34px rgba(46,124,255,.3)}
+.ava::after{content:"✦"; position:absolute; right:-6px; bottom:-6px; width:26px; height:26px; border-radius:9px; background:var(--gold); color:#221500; font-size:13px; display:grid; place-items:center; box-shadow:0 6px 16px rgba(255,194,75,.4)}
+.about p{color:var(--mut); font-size:14.5px; margin-top:8px}
+.about .sig{margin-top:14px; font-weight:800; font-size:14px}
+.about .sig span{color:var(--mut2); font-weight:600}
+/* faq */
+.faq{max-width:780px; margin:40px auto 0; display:flex; flex-direction:column; gap:12px}
+.fq{border:1px solid var(--line); border-radius:var(--r-sm); background:var(--panel); overflow:hidden; transition:border-color .25s}
+.fq.open{border-color:var(--line2)}
+.fq button{width:100%; background:none; border:none; color:var(--txt); display:flex; align-items:center; gap:14px; text-align:left; padding:18px 20px; font-size:15px; font-weight:700}
+.fq button .pm{margin-left:auto; width:26px; height:26px; flex:none; border-radius:8px; border:1px solid var(--line2); display:grid; place-items:center; color:var(--gold); font-size:16px; transition:transform .3s}
+.fq.open .pm{transform:rotate(45deg)}
+.fq .a{max-height:0; overflow:hidden; transition:max-height .4s ease}
+.fq .a p{padding:0 20px 18px; font-size:13.5px; color:var(--mut)}
+/* контакты: ровная сетка кнопок */
+.contact{border:1px solid var(--line2); border-radius:var(--r); padding:46px; background:radial-gradient(600px 260px at 20% -60%, rgba(46,124,255,.2), transparent 60%), radial-gradient(500px 240px at 90% 120%, rgba(255,194,75,.12), transparent 60%), var(--panel); text-align:center; overflow:hidden}
+.contact .phone-big{font-family:var(--disp); font-weight:800; font-size:clamp(26px,5vw,44px); margin:18px 0 6px; display:inline-block; transition:color .2s}
+.contact .phone-big:hover{color:var(--gold)}
+.contact .hrs{color:var(--mut); font-size:13.5px; display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap}
+.contact .hrs svg{width:15px; height:15px; stroke:var(--gold); flex:none}
+.cbtns{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; max-width:600px; margin:26px auto 0}
+.cbtns .btn{width:100%; padding:13px 14px}
+.contact .city{margin-top:22px; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--mut2)}
+footer{border-top:1px solid var(--line); padding:26px 0 96px; margin-top:40px}
+footer .wrap{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; font-size:12.5px; color:var(--mut2)}
+footer a{color:var(--mut); font-weight:600}
+footer a:hover{color:var(--gold)}
+.callbar{position:fixed; left:0; right:0; bottom:0; z-index:60; display:none; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(10,18,32,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line)}
+.callbar .btn{flex:1}
+/* ===== ФОТО И ВИДЕО: только добавки ===== */
+.zz-photo{width:min(340px,92%); margin:0 auto}
+.zz-photo[hidden]{display:none}
+.zz-flip{position:relative; aspect-ratio:1/1; border-radius:22px; overflow:hidden; background:var(--ink2); box-shadow:0 30px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.12) inset, 0 0 60px rgba(46,124,255,.25); transform:rotate(-3deg)}
+.zz-flip img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .4s ease}
+.zz-flip img.show{opacity:1}
+.zz-back{position:absolute; inset:0; opacity:0; transition:opacity .4s ease; background:linear-gradient(150deg,#f4f7fb,#dde4ee); display:flex; flex-direction:column; justify-content:space-between; padding:22px}
+.zz-back.show{opacity:1}
+.zz-ant{flex:1; display:grid; place-items:center}
+.zz-ant>div{width:60%; aspect-ratio:1/1; border:3px solid #b9c2cf; border-radius:var(--r); display:grid; place-items:center}
+.zz-ant>div>div{width:64%; aspect-ratio:1/1; border:3px solid #b9c2cf; border-radius:var(--r-sm); display:grid; place-items:center}
+.zz-ant i{width:26%; aspect-ratio:1/1; border-radius:50%; background:#cfd6e0}
+.zz-back span{text-align:center; font-size:10.5px; font-weight:700; color:#5a6c85}
+.zz-ctl{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px}
+.zz-ctl button{border:1px solid var(--line2); border-radius:var(--r-xs); background:transparent; color:var(--txt); font-weight:800; font-size:13px; padding:10px 0; transition:background .2s, color .2s, border-color .2s}
+.zz-ctl button:hover{background:rgba(140,180,255,.08)}
+.zz-ctl button[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold),#f0a92e); color:#221500; border-color:transparent; box-shadow:0 8px 24px rgba(255,194,75,.28)}
+.zz-note{margin-top:12px; font-size:11.5px; color:var(--mut2); text-align:center}
+.zz-proof{margin-top:40px; border:1px solid var(--line); border-radius:var(--r); background:linear-gradient(180deg,var(--panel),rgba(16,31,54,.4)); overflow:hidden}
+.zz-proof video{width:100%; max-height:460px; object-fit:contain; background:#000; display:block}
+.zz-proof video[hidden]{display:none}
+.zz-pfb{padding:22px; display:grid; gap:12px}
+.zz-pfb[hidden]{display:none}
+.zz-pfb>div{display:flex; gap:14px; align-items:center; border:1px solid var(--line); border-radius:var(--r-sm); background:rgba(16,31,54,.5); padding:15px 16px}
+.zz-pfb .ic{width:38px; height:38px; flex:none; border-radius:var(--r-xs); display:grid; place-items:center; background:rgba(57,192,122,.12); border:1px solid rgba(57,192,122,.3)}
+.zz-pfb .ic svg{width:19px; height:19px; stroke:var(--green)}
+.zz-pfb b{display:block; font-size:14.5px}
+.zz-pfb p{font-size:12.5px; color:var(--mut)}
+.zz-cap{padding:14px 20px; font-size:12px; color:var(--mut2); border-top:1px solid var(--line)}
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:1fr; gap:20px}
+  .stage{min-height:480px; margin-top:10px}
+  .steps{grid-template-columns:1fr}
+  .step:nth-child(2),.step:nth-child(3){margin-top:0}
+  .step::after{display:none}
+  .cmp{grid-template-columns:1fr}
+  .cmp .col.nfc{border-left:none; border-top:1px solid var(--line)}
+  .spec{grid-template-columns:1fr; gap:20px}
+  .prices{grid-template-columns:repeat(2,1fr)}
+  .demo-offer{grid-template-columns:1fr}
+  .demo-offer .zero{text-align:left}
+  .svc{grid-template-columns:1fr}
+  .tags{grid-template-columns:repeat(2,1fr)}
+  .plats{grid-template-columns:repeat(3,1fr); gap:10px}
+  .nav .links{display:none}
+  .nav .btn-call{margin-left:auto}
+  .burger{display:grid; place-items:center}
+}
+@media(max-width:720px){
+  section{padding:60px 0}
+  .callbar{display:flex}
+  footer{padding-bottom:110px}
+  .about{grid-template-columns:1fr}
+  .contact{padding:34px 20px}
+  .plats{grid-template-columns:1fr 1fr}
+  .plat:last-child{grid-column:1/-1; aspect-ratio:auto; padding:16px}
+  .zz-proof video{max-height:360px}
+}
+@media(max-width:600px){
+  .tags{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .prices{grid-template-columns:1fr}
+  .phone{width:160px; height:336px}
+  .stage{min-height:440px}
+  .stage.tapped .phone{right:28%}
+  .hero-cta .btn{flex:1}
+  .nfc-card{width:min(260px,78%)}
+  .cbtns{gap:10px}
+  .cbtns .btn{padding:12px 8px; font-size:13px}
+}
+@media(max-width:360px){
+  .cbtns{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .rv{opacity:1; transform:none}
+  .hlines .line i{transform:none}
+  .mq-track{flex-wrap:wrap; width:auto}
+}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}.hlines .line i{transform:none}.zz-photo{display:none}</style></noscript>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#top">
+        <span class="mark">Т</span>
+        <span>Отзыв в касание<small>NFC · Ставрополь</small></span>
+      </a>
+      <nav class="links">
+        <a href="#how">Как работает</a>
+        <a href="#compare">NFC vs QR</a>
+        <a href="#prices">Цены</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn btn-call btn-sm" href="tel:+79620096784">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        Позвонить
+      </a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+    </div>
+    <nav class="mnav">
+      <a href="#how">Как работает</a>
+      <a href="#compare">NFC vs QR</a>
+      <a href="#card">О карте</a>
+      <a href="#prices">Цены</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="kicker">NFC-карты для бизнеса · Ставрополь</span>
+      <h1 class="hlines">
+        <span class="line"><i style="--d:.05s">Отзыв —</i></span>
+        <span class="line"><i style="--d:.18s">в одно <span class="gold">касание.</span></i></span>
+      </h1>
+      <p class="lead">Клиент прикладывает телефон к карте — и сразу попадает на страницу отзыва в <b class="blu">2ГИС</b>, <b class="blu">Яндекс Картах</b> или <b class="blu">Google</b>. Без камер, QR-кодов и лишних действий. Больше живых отзывов — выше рейтинг и конверсия.</p>
+      <div class="hero-cta">
+        <a class="btn btn-call" href="tel:+79620096784">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+          Позвонить и обсудить
+        </a>
+        <a class="btn btn-ghost" href="#prices">Цены и тест-карта</a>
+      </div>
+      <div class="hero-meta">
+        <span class="chip"><b>●</b> Один из первых в Ставрополе</span>
+        <span class="chip">Привезу и настрою лично</span>
+        <span class="chip">Первая карта — <b>на тест</b></span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" aria-label="Демо: приложите телефон к NFC-карте">
+      <div class="rings" aria-hidden="true"><i style="--d:0s"></i><i style="--d:1.1s"></i><i style="--d:2.2s"></i></div>
+      <div class="nfc-card" id="nfcCard" role="button" tabindex="0" aria-label="Приложить телефон">
+        <svg class="nc-wave" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 9a10 10 0 0 1 14 0"/><path d="M7.5 12a6.5 6.5 0 0 1 9 0"/><path d="M10 15a3 3 0 0 1 4 0"/><circle cx="12" cy="17.5" r="1.2" fill="#fff" stroke="none"/></svg>
+        <div class="nc-top">
+          <div class="nc-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+          </div>
+          <b>Оставьте отзыв</b>
+          <span>Нам важно ваше мнение</span>
+        </div>
+        <div class="nc-bot">
+          <div class="t">Приложите телефон<small>NFC · без приложений</small></div>
+          <div class="nc-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a8 8 0 0 1 12 0"/><path d="M8.5 11.5a4.5 4.5 0 0 1 7 0"/><circle cx="12" cy="15" r="1.6" fill="#fff" stroke="none"/></svg></div>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="scr scr-idle">
+            <div class="n"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a8 8 0 0 1 12 0"/><path d="M8.5 11.5a4.5 4.5 0 0 1 7 0"/><circle cx="12" cy="15" r="1.6" fill="#fff" stroke="none"/></svg></div>
+            <b>NFC готов</b>
+            <span>Приложите телефон<br>к карте</span>
+          </div>
+          <div class="scr scr-rev">
+            <div class="head"><span class="g">2ГИС</span> Отзыв о компании</div>
+            <div class="stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+            </div>
+            <div class="txt">«Отличное место! Быстро, вкусно и вежливо. Обязательно вернусь ещё!»</div>
+            <div class="send">Отправить отзыв ✓</div>
+          </div>
+        </div>
+      </div>
+      <div class="plus">+1 отзыв в 2ГИС ★</div>
+      <div class="stage-hint">Нажмите на карту — <button id="tapBtn">приложить телефон</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>Кафе и рестораны</span><span>Барбершопы</span><span>Салоны красоты</span><span>Отели и хостелы</span><span>Магазины</span><span>Автосервисы</span><span>Фитнес-студии</span><span>Клиники</span><span>Кофейни</span><span>Пункты выдачи</span>
+    <span>Кафе и рестораны</span><span>Барбершопы</span><span>Салоны красоты</span><span>Отели и хостелы</span><span>Магазины</span><span>Автосервисы</span><span>Фитнес-студии</span><span>Клиники</span><span>Кофейни</span><span>Пункты выдачи</span>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <span class="kicker rv">Просто для клиента</span>
+    <h2 class="rv">Три секунды — и отзыв у вас</h2>
+    <p class="lead rv">Никаких «отсканируйте, перейдите, найдите кнопку». Телефон сам открывает нужную страницу.</p>
+    <div class="steps">
+      <div class="step rv" style="--d:.05s">
+        <div class="num">01</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7db4ff" stroke-width="2" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></div>
+        <h3>Клиент прикладывает телефон</h3>
+        <p>К карте на кассе, столе или ресепшене. Работает с iPhone и Android — без установки приложений.</p>
+      </div>
+      <div class="step rv" style="--d:.15s">
+        <div class="num">02</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc24b" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 19"/></svg></div>
+        <h3>Открывается страница отзыва</h3>
+        <p>Сразу ваша карточка в 2ГИС, Яндекс Картах или Google — именно там, где вам нужен рейтинг.</p>
+      </div>
+      <div class="step rv" style="--d:.25s">
+        <div class="num">03</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="#39c07a"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg></div>
+        <h3>Звёзды и пара слов</h3>
+        <p>Человек оставляет честный отзыв за пару секунд. Ваш рейтинг растёт — а новых клиентов приводит больше.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <span class="kicker rv">Честное сравнение</span>
+    <h2 class="rv">Почему NFC, а не QR-код</h2>
+    <p class="lead rv">QR работает, но каждый лишний шаг — это потерянные отзывы. NFC убирает все лишние шаги.</p>
+    <div class="cmp rv">
+      <div class="col qr">
+        <h3><span class="tag">QR-КОД</span> Как обычно</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Достать телефон, открыть камеру, навести, дождаться распознавания</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Бумажная табличка мокнет, выцветает и мнётся</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Сменилась ссылка — перепечатывать и переклеивать</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Выглядит как «ещё одна бумажка» — клиенты проходят мимо</li>
+        </ul>
+      </div>
+      <div class="col nfc">
+        <h3><span class="tag" style="color:var(--gold);border-color:rgba(255,194,75,.4)">NFC</span> В одно касание</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Просто приложить телефон — страница открыта за 1–2 секунды</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Плотная водостойкая наклейка: не боится влаги и уборки</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Сменилась ссылка? Перезапишу чип за минуту — бесплатно для вас</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Выглядит дорого и технологично — людям интересно попробовать</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="wrap">
+    <span class="kicker rv">Гибкость</span>
+    <h2 class="rv">Запишу <span class="gold">любую</span> вашу ссылку</h2>
+    <p class="lead rv">Отзывы — главное. Но чип универсальный: сегодня отзыв, завтра меню или Wi-Fi. Перезапись — без проблем.</p>
+    <div class="tags">
+      <div class="tag-card rv" style="--d:.02s"><span class="e">⭐</span><span>Отзывы<small>2ГИС · Яндекс · Google</small></span></div>
+      <div class="tag-card rv" style="--d:.06s"><span class="e">🍽️</span><span>Меню и прайс<small>без бумаги и печати</small></span></div>
+      <div class="tag-card rv" style="--d:.1s"><span class="e">📶</span><span>Wi-Fi без пароля<small>гость подключился сам</small></span></div>
+      <div class="tag-card rv" style="--d:.14s"><span class="e">💬</span><span>Соцсети и Telegram<small>подписки в один тап</small></span></div>
+      <div class="tag-card rv" style="--d:.18s"><span class="e">🌐</span><span>Сайт или визитка<small>ваша страница сразу</small></span></div>
+      <div class="tag-card rv" style="--d:.22s"><span class="e">💳</span><span>Оплата и чаевые<small>ссылка на перевод</small></span></div>
+    </div>
+    <div class="plats">
+      <div class="plat g rv" style="--d:.05s"><div><b>Google Maps</b><br><span>Review us on Google</span></div><div class="st"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg></div></div>
+      <div class="plat tw rv" style="--d:.12s"><div><b>2ГИС</b><br><span>Отзыв о компании</span></div><div class="st"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg></div></div>
+      <div class="plat ya rv" style="--d:.19s"><div><b>Яндекс Карты</b><br><span>Оставьте отзыв</span></div><div class="st"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="card">
+  <div class="wrap">
+    <span class="kicker rv">Сама карта</span>
+    <h2 class="rv">Квадратная наклейка 9,5 × 9,5 см — не «бумажка»</h2>
+    <div class="spec">
+      <div class="spec-card rv">
+        <div class="zz-photo" id="zzPhoto" hidden>
+          <div class="zz-flip">
+            <img id="zzFront" src="card-front.jpg" alt="Лицевая сторона NFC-карты для отзывов">
+            <img id="zzBack" src="card-back.jpg" alt="Оборот NFC-карты: белый ПВХ и антенна чипа">
+            <div class="zz-back" id="zzBackFace">
+              <div class="zz-ant"><div><div><i></i></div></div></div>
+              <span>антенна чипа NTAG · пассивный, без батареек</span>
+            </div>
+          </div>
+          <div class="zz-ctl">
+            <button id="zzFBtn" type="button" aria-pressed="true">Лицевая</button>
+            <button id="zzBBtn" type="button" aria-pressed="false">Оборот</button>
+          </div>
+          <p class="zz-note">Живые фото моей партии. Дизайн поставщика — свой фирменный уже в работе.</p>
+        </div>
+        <div class="nfc-card">
+          <svg class="nc-wave" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 9a10 10 0 0 1 14 0"/><path d="M7.5 12a6.5 6.5 0 0 1 9 0"/><path d="M10 15a3 3 0 0 1 4 0"/><circle cx="12" cy="17.5" r="1.2" fill="#fff" stroke="none"/></svg>
+          <div class="nc-top">
+            <div class="nc-stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/></svg>
+            </div>
+            <b>Отзыв в касание</b>
+            <span>Ставрополь · NFC · 9,5 × 9,5 см</span>
+          </div>
+          <div class="nc-bot">
+            <div class="t">Приложите телефон<small>водостойкая · гибкая</small></div>
+            <div class="nc-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a8 8 0 0 1 12 0"/><path d="M8.5 11.5a4.5 4.5 0 0 1 7 0"/><circle cx="12" cy="15" r="1.6" fill="#fff" stroke="none"/></svg></div>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge">NTAG213 / 215</span>
+          <span class="badge">13,56 МГц</span>
+          <span class="badge">ПВХ</span>
+          <span class="badge">RoHS</span>
+        </div>
+      </div>
+      <div class="spec-list">
+        <div class="spec-item rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><div><b>Водостойкая и устойчивая к царапинам</b><p>Не боится влаги, протирки и уборки — можно клеить на столы, кассу, ресепшн.</p></div></div>
+        <div class="spec-item rv" style="--d:.06s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 17c4-8 12-8 16 0"/><path d="M4 17h16"/></svg></div><div><b>Гибкая и плотная</b><p>Можно гнуть — не ломается. Клеится на ровные поверхности как качественная наклейка.</p></div></div>
+        <div class="spec-item rv" style="--d:.12s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></div><div><b>Перезаписываемый чип</b><p>Сменили площадку или ссылку? Приеду и перепишу — карта служит годами.</p></div></div>
+        <div class="spec-item rv" style="--d:.18s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></div><div><b>iPhone и Android</b><p>Большинство современных телефонов читают NFC автоматически — без приложений.</p></div></div>
+        <div class="spec-item rv" style="--d:.24s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/></svg></div><div><b>Пассивный чип — без батареек</b><p>Не разряжается и не требует обслуживания. Работает, пока существует телефон с NFC.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <span class="kicker rv">Живая проверка</span>
+    <h2 class="rv">Работает даже на <span class="gold">старом телефоне</span></h2>
+    <p class="lead rv">На видео — телефон моего друга, не новый. Касание карты — и открылся этот сайт. Без приложений и настроек.</p>
+    <div class="zz-proof rv">
+      <video id="zzVideo" src="nfc-demo.mp4" controls muted loop playsinline preload="metadata"></video>
+      <div class="zz-pfb" id="zzPfb" hidden>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><div><b>Телефон друга — старый Samsung</b><p>Не новый флагман, обычный рабочий аппарат.</p></div></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><div><b>Касание карты — без приложений</b><p>NFC сработал сам, ничего не устанавливали.</p></div></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><div><b>Открылся этот сайт — за пару секунд</b><p>Проверено вживую, на двух телефонах.</p></div></div>
+      </div>
+      <div class="zz-cap">Старый Samsung: касание → этот сайт. Проверено вживую.</div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <span class="kicker rv">Прозрачно</span>
+    <h2 class="rv">Чем больше карт — тем ниже цена</h2>
+    <p class="lead rv">В любую цену уже входит: запись вашей ссылки, проверка на месте, краткий инструктаж персонала и доставка по Ставрополю.</p>
+    <div class="prices">
+      <div class="price rv" style="--d:.02s">
+        <span class="q">1 карта</span>
+        <span class="sum">990 ₽</span>
+        <span class="per">попробовать на одной точке</span>
+        <a class="btn btn-ghost btn-sm" data-wa="Здравствуйте! Хочу 1 NFC-карту для отзывов (990 ₽). Подскажите по срокам." href="https://wa.me/79620096784" target="_blank" rel="noopener">Заказать</a>
+      </div>
+      <div class="price rv" style="--d:.08s">
+        <span class="q">3 карты</span>
+        <span class="sum">790 ₽ <small>/ шт</small></span>
+        <span class="per">итого 2 370 ₽</span>
+        <span class="save">выгода 600 ₽</span>
+        <a class="btn btn-ghost btn-sm" data-wa="Здравствуйте! Хочу 3 NFC-карты по 790 ₽ (итого 2 370 ₽)." href="https://wa.me/79620096784" target="_blank" rel="noopener">Заказать</a>
+      </div>
+      <div class="price hot rv" style="--d:.14s">
+        <span class="q">5 карт</span>
+        <span class="sum">690 ₽ <small>/ шт</small></span>
+        <span class="per">итого 3 450 ₽</span>
+        <span class="save">выгода 1 500 ₽</span>
+        <a class="btn btn-call btn-sm" data-wa="Здравствуйте! Хочу 5 NFC-карт по 690 ₽ (итого 3 450 ₽)." href="https://wa.me/79620096784" target="_blank" rel="noopener">Заказать</a>
+      </div>
+      <div class="price rv" style="--d:.2s">
+        <span class="q">10 карт</span>
+        <span class="sum">590 ₽ <small>/ шт</small></span>
+        <span class="per">итого 5 900 ₽</span>
+        <span class="save">выгода 4 000 ₽</span>
+        <a class="btn btn-ghost btn-sm" data-wa="Здравствуйте! Хочу 10 NFC-карт по 590 ₽ (итого 5 900 ₽)." href="https://wa.me/79620096784" target="_blank" rel="noopener">Заказать</a>
+      </div>
+    </div>
+    <p class="price-note rv"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg>Нужно больше 10 или свой дизайн с логотипом? Позвоните — посчитаю индивидуально. Каждая следующая карта — со скидкой.</p>
+
+    <div class="demo-offer rv">
+      <div>
+        <h3>Не уверены? Дам <span class="gold">попробовать</span>.</h3>
+        <p>Привезу карту, покажу, как работает на вашем телефоне и телефонах гостей. Не понравится — заберу обратно. Вы ничего не теряете и ничем не рискуете.</p>
+        <div class="hero-cta" style="margin:20px 0 0">
+          <a class="btn btn-call" href="tel:+79620096784">Запросить тест-карту</a>
+        </div>
+      </div>
+      <div class="zero">0 ₽<small>риска для вас</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="service">
+  <div class="wrap">
+    <span class="kicker rv">Под ключ</span>
+    <h2 class="rv">Я не просто продаю карту — я довожу до результата</h2>
+    <div class="svc">
+      <div class="svc-item rv"><span class="n">1</span><div><b>Заявка</b><p>Звонок или сообщение в любой мессенджер. Обсудим площадку и количество.</p></div></div>
+      <div class="svc-item rv" style="--d:.06s"><span class="n">2</span><div><b>Запись и проверка</b><p>Запишу вашу ссылку на чип и проверю на нескольких телефонах до передачи.</p></div></div>
+      <div class="svc-item rv" style="--d:.12s"><span class="n">3</span><div><b>Личная доставка</b><p>Привезу по Ставрополю, помогу выбрать место и коротко расскажу персоналу, как предлагать гостям.</p></div></div>
+      <div class="svc-item rv" style="--d:.18s"><span class="n">4</span><div><b>Поддержка</b><p>Если с картой что-то случится или сменится ссылка — приеду, помогу, перепишу.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about rv">
+      <div class="ava">Т</div>
+      <div>
+        <span class="kicker">Кто за этим стоит</span>
+        <h2 style="margin-bottom:0">Тигран · Ставрополь</h2>
+        <p>Я один из первых в городе, кто занялся NFC-картами для отзывов. Начал с того, что передал карту одному кафе — теперь тестируем вместе: гости прикладывают телефон и оставляют отзывы в 2ГИС без лишних действий. Мне важно, чтобы карта реально работала на ваш рейтинг, поэтому я на связи и после продажи.</p>
+        <p class="sig">Тигран <span>· основатель «Отзыв в касание»</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="kicker rv">Вопросы</span>
+    <h2 class="rv">Что обычно спрашивают</h2>
+    <div class="faq">
+      <div class="fq rv"><button aria-expanded="false">Это накрутка отзывов?<span class="pm">+</span></button><div class="a"><p>Нет. Отзывы пишут ваши реальные клиенты — карта лишь делает путь к отзыву коротким и удобным. Честные живые отзывы — это то, что площадки любят и продвигают.</p></div></div>
+      <div class="fq rv"><button aria-expanded="false">Нужно ли клиенту приложение или интернет?<span class="pm">+</span></button><div class="a"><p>Приложение — нет. Интернет — да, как и для любого отзыва: телефон открывает страницу площадки в браузере. На большинстве iPhone и Android NFC срабатывает автоматически при касании.</p></div></div>
+      <div class="fq rv"><button aria-expanded="false">А если у гостя телефон без NFC?<span class="pm">+</span></button><div class="a"><p>Такое бывает редко. По желанию добавлю на карту QR-дубль той же ссылки — тогда работает любой телефон с камерой.</p></div></div>
+      <div class="fq rv"><button aria-expanded="false">Можно ли поменять ссылку позже?<span class="pm">+</span></button><div class="a"><p>Да, чип перезаписываемый. Сменили площадку, меню или соцсеть — напишите мне, перепишу. Для моих клиентов это бесплатно.</p></div></div>
+      <div class="fq rv"><button aria-expanded="false">Куда её клеить и не испортится ли она?<span class="pm">+</span></button><div class="a"><p>Касса, стол, ресепшн, витрина, дверь. Наклейка плотная и водостойкая: не боится влаги и протирки, не выцветает как бумага.</p></div></div>
+      <div class="fq rv"><button aria-expanded="false">Как быстро вы привезёте?<span class="pm">+</span></button><div class="a"><p>Обычно в течение 1–2 дней по Ставрополю. Привезу лично, проверю на месте и покажу персоналу, как пользоваться.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <div class="contact rv">
+      <span class="kicker" style="justify-content:center">Свяжитесь со мной</span>
+      <h2 style="margin-bottom:0">Обсудим вашу точку?</h2>
+      <a class="phone-big" href="tel:+79620096784">+7 962 009-67-84</a>
+      <div class="hrs">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        Ежедневно 9:00–21:00 · отвечаю в течение часа
+      </div>
+      <div class="cbtns">
+        <a class="btn btn-call" href="tel:+79620096784">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+          Позвонить
+        </a>
+        <a class="btn btn-wa" data-wa="Здравствуйте! Интересуют NFC-карты для отзывов. Подскажите по цене и срокам." href="https://wa.me/79620096784" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.4 0 .6l-.4.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.8-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4.1.2.1.7-.1 1.3z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn btn-tg" href="https://t.me/Tig_ran1" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.51l-.38 5.36c.54 0 .78-.23 1.06-.5l2.55-2.44 5.28 3.87c.97.53 1.66.25 1.92-.9l3.48-16.3c.31-1.44-.52-2-1.46-1.65L1.2 9.6c-1.4.54-1.38 1.32-.24 1.67l5.2 1.62L18.2 5.3c.57-.37 1.08-.17.66.2L9.04 15.5z"/></svg>
+          Telegram
+        </a>
+        <a class="btn btn-vk" href="https://vk.ru/id533921577" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 17.2c-5.4 0-8.5-3.7-8.6-9.9h2.7c.1 4.6 2.1 6.5 3.7 6.9V7.3h2.6v3.9c1.6-.2 3.2-2 3.8-3.9h2.6c-.4 2.4-2.2 4.2-3.4 4.9 1.2.6 3.3 2.2 4.1 5h-2.9c-.6-1.9-2.1-3.4-4.2-3.6v3.6h-.4z"/></svg>
+          ВКонтакте
+        </a>
+      </div>
+      <div class="city">Ставрополь · привезу и настрою лично</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> «Отзыв в касание» · Тигран · Ставрополь</span>
+    <span><a href="#top">Наверх ↑</a> · <a href="tel:+79620096784">+7 962 009-67-84</a></span>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-call" href="tel:+79620096784">Позвонить</a>
+  <a class="btn btn-wa" data-wa="Здравствуйте! Интересуют NFC-карты для отзывов." href="https://wa.me/79620096784" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    a.href = 'https://wa.me/79620096784?text=' + encodeURIComponent(a.getAttribute('data-wa'));
+  });
+
+  var hdr = document.getElementById('hdr');
+  var onScroll = function(){ hdr.classList.toggle('sc', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var burger = document.getElementById('burger');
+  burger.addEventListener('click', function(){
+    var open = hdr.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('.mnav a').forEach(function(a){
+    a.addEventListener('click', function(){ hdr.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+  });
+
+  var navLinks = document.querySelectorAll('.nav .links a, .mnav a');
+  function setActive(id){
+    navLinks.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
+  }
+  if('IntersectionObserver' in window){
+    var spy = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) setActive(e.target.id); });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    ['how','compare','card','prices','faq','contacts'].forEach(function(id){
+      var el = document.getElementById(id); if(el) spy.observe(el);
+    });
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var stage = document.getElementById('stage'), busy = false;
+  function tap(){
+    if(busy) return; busy = true;
+    stage.classList.add('tapped');
+    setTimeout(function(){ stage.classList.add('done'); }, reduced ? 0 : 800);
+    setTimeout(function(){ stage.classList.remove('tapped','done'); busy = false; }, reduced ? 1600 : 4600);
+  }
+  document.getElementById('tapBtn').addEventListener('click', tap);
+  var card = document.getElementById('nfcCard');
+  card.addEventListener('click', tap);
+  card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tap(); } });
+  if(!reduced) setTimeout(tap, 1400);
+
+  if(window.matchMedia('(pointer:fine)').matches && !reduced){
+    stage.addEventListener('pointermove', function(e){
+      var r = stage.getBoundingClientRect();
+      var x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+      card.style.setProperty('--ry', (-8 + x*14) + 'deg');
+      card.style.setProperty('--rx', (6 - y*12) + 'deg');
+    });
+    stage.addEventListener('pointerleave', function(){
+      card.style.setProperty('--ry','-8deg'); card.style.setProperty('--rx','6deg');
+    });
+  }
+
+  var fqs = document.querySelectorAll('.fq');
+  fqs.forEach(function(fq){
+    var btn = fq.querySelector('button'), a = fq.querySelector('.a');
+    btn.addEventListener('click', function(){
+      var open = fq.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : '0px';
+    });
+  });
+  window.addEventListener('resize', function(){
+    fqs.forEach(function(fq){
+      if(fq.classList.contains('open')){
+        fq.querySelector('.a').style.maxHeight = fq.querySelector('.a').scrollHeight + 'px';
+      }
+    });
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var photo = document.getElementById('zzPhoto');
+  var imgF = document.getElementById('zzFront'), imgB = document.getElementById('zzBack');
+  var backFace = document.getElementById('zzBackFace');
+  var bF = document.getElementById('zzFBtn'), bB = document.getElementById('zzBBtn');
+  var mock = document.querySelector('.spec-card .nfc-card');
+  var side = 'front', okF = false, okB = false;
+
+  function render(){
+    imgF.classList.toggle('show', side === 'front' && okF);
+    imgB.classList.toggle('show', side === 'back' && okB);
+    backFace.classList.toggle('show', side === 'back' && !okB);
+    bF.setAttribute('aria-pressed', side === 'front' ? 'true' : 'false');
+    bB.setAttribute('aria-pressed', side === 'back' ? 'true' : 'false');
+  }
+  function enable(){
+    okF = true;
+    photo.hidden = false;
+    if(mock) mock.style.display = 'none';
+    render();
+  }
+  function disable(){
+    okF = false;
+    photo.hidden = true;
+    if(mock) mock.style.display = '';
+  }
+  imgF.addEventListener('load', enable);
+  imgF.addEventListener('error', disable);
+  imgB.addEventListener('load', function(){ okB = true; render(); });
+  imgB.addEventListener('error', function(){ okB = false; render(); });
+  bF.addEventListener('click', function(){ side = 'front'; render(); });
+  bB.addEventListener('click', function(){ side = 'back'; render(); });
+  if(imgF.complete && imgF.naturalWidth > 0) enable();
+  if(imgB.complete && imgB.naturalWidth > 0) okB = true;
+  render();
+
+  var video = document.getElementById('zzVideo'), pfb = document.getElementById('zzPfb');
+  function vfail(){ video.hidden = true; pfb.hidden = false; }
+  video.addEventListener('error', vfail);
+  if(video.error) vfail();
+})();
+</script>
+</body>
+</html>
+
